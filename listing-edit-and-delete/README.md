@@ -10,39 +10,40 @@
 
 <!-- Screenshot: 18-edit-form.png — Edit Listing form with the existing values pre-filled. -->
 
+Users need to be able to edit and delete their listings.  As you build edit and delete, ask yourself - can ANY user edit or delete ANY listing?  How can we prevent that?
+
 ### Create the View
 
 Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 
 - Give each input a `value` from `foundListing`.
-- Change the action to `/listings/<%= foundListing._id %>?_method=PUT`.
-- Keep method POST.
+- Change the `h1` to Edit Listing
 - Change the button text to Save Changes.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
-<p><strong>views/listings/edit.ejs</strong></p>
+<p><strong>views/listings/new.ejs</strong></p>
 <pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
 &lt;body&gt;
     &lt;%- include('../partials/nav') %&gt;
     &lt;main&gt;
         &lt;h1&gt;Edit Listing&lt;/h1&gt;
-        &lt;form action="/listings/&lt;%= foundListing._id %&gt;?_method=PUT" method="POST"&gt;
+        &lt;form action="/listings" method="POST"&gt;
             &lt;label for="streetAddress"&gt;Street Address&lt;/label&gt;
-            &lt;input id="streetAddress" name="streetAddress" type="text" value="&lt;%= foundListing.streetAddress %&gt;" required&gt;
+            &lt;input id="streetAddress" name="streetAddress" type="text" required&gt;
 
             &lt;label for="city"&gt;City / Area&lt;/label&gt;
-            &lt;input id="city" name="city" type="text" value="&lt;%= foundListing.city %&gt;" required&gt;
+            &lt;input id="city" name="city" type="text" required&gt;
 
             &lt;label for="price"&gt;Price (BHD)&lt;/label&gt;
-            &lt;input id="price" name="price" type="number" value="&lt;%= foundListing.price %&gt;" min="0" step="0.001" required&gt;
+            &lt;input id="price" name="price" type="number" min="0" step="0.001" required&gt;
 
             &lt;label for="size"&gt;Size (m²)&lt;/label&gt;
-            &lt;input id="size" name="size" type="number" value="&lt;%= foundListing.size %&gt;" min="1" step="1" required&gt;
+            &lt;input id="size" name="size" type="number" min="1" step="1" required&gt;
 
             &lt;label for="image"&gt;Image URL (optional)&lt;/label&gt;
-            &lt;input id="image" name="image" type="text" value="&lt;%= foundListing.image %&gt;" placeholder="https://images.pexels.com/..."&gt;
+            &lt;input id="image" name="image" type="text" placeholder="https://images.pexels.com/..."&gt;
 
             &lt;button type="submit"&gt;Save Changes&lt;/button&gt;
         &lt;/form&gt;
@@ -92,6 +93,13 @@ On Show, add a div with class `actions` under the price. Inside it, add an Edit 
 
 </details>
 <br>
+
+### Connect the Data 
+
+### Update the View
+
+- Change the action to `/listings/<%= foundListing._id %>?_method=PUT`.
+- Keep method POST.
 
 **Check:** Click Edit Listing. The existing values should appear in the form. Do not submit yet.
 
