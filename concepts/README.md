@@ -10,12 +10,19 @@
 
 Open House is a property listing website. Users can browse properties, post listings, save favorites, and ask questions.
 
-| Open House I | Open House II |
+| Open House I |
+| --- |
+| Authentication (we already have this) |
+| Styling |
+| Full CRUD for listings |
+| Protecting routes |
+
+| Open House II | 
 | --- | --- |
-| Authentication (we already have this) | Ownership |
-| Styling | Favorites |
-| Full CRUD for listings | Questions |
-| Protecting routes | Formatting currency |
+| Ownership |
+| Favorites |
+| Posting Questions |
+| Formatting currency |
 
 ## Our routine
 

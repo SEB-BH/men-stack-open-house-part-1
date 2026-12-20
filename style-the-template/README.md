@@ -15,11 +15,12 @@ We already have Home, Sign In, Sign Up, and Dashboard pages. Let's give them a c
 Create the public folder, CSS file, and images folder.
 
 ```bash
-mkdir -p public/images
+mkdir public
 touch public/style.css
+mkdir public/images
 ```
 
-Save [property-placeholder.svg](./assets/property-placeholder.svg) to `public/images/`. We will use it when a listing has no image.
+Right click and save [property-placeholder.svg](./assets/property-placeholder.svg) to `public/images/`. We will use it when a listing has no image.
 
 In `server.js`, check that you already have this middleware before your routes. Add it if it is missing.
 
@@ -40,6 +41,8 @@ In `views/partials/head.ejs`, change the page title to Open House and link `/sty
 
 </details>
 <br>
+
+**Check:** Give your body a temporary background color of red, then refresh your page to check that your stylesheet is connected. Delete this rule after confirming.
 
 ## 2. Choose a font and colors
 
@@ -63,7 +66,7 @@ Want two fonts? For example, use Manrope for headings and DM Sans for regular te
 <details>
 <summary><strong>💡 Optional second font</strong></summary>
 
-<p><strong>Replace the import at the top of public/style.css</strong></p>
+<p><strong>Add the second import at the top of public/style.css</strong></p>
 <pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Manrope:wght@700&amp;display=swap');</code></pre>
 
 <p><strong>Add after your CSS imports</strong></p>
@@ -139,6 +142,8 @@ main {
 <br>
 
 **Check:** Refresh the Home page. The font and background should change. We will add the main element next.
+
+![font-palette](./assets/font-palete.png)
 
 ## 3. Create the navbar
 
