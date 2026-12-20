@@ -166,12 +166,6 @@ By styling elements such as `input`, `form` and `button`, our existing pages wil
 
 Create `views/partials/nav.ejs`.
 
-<!-- Screenshot: Navbar when signed out -->
-![nav-signed-out](./assets/nav-signed-out.png)
-
-<!-- Screenshot: Navbar when signed in -->
-![nav-signed-in](./assets/nav-signed-in.png)
-
 Our navbar should contain:
 
 - A brand name (Open House) that links to Home.
@@ -256,6 +250,13 @@ Make the same structural changes to:
 Remember to use the correct relative path to the navbar partial!
 
 You do not need to change the existing forms, inputs, or controller functions.
+
+<!-- Screenshot: Navbar when signed out -->
+![nav-signed-out](./assets/nav-signed-out.png)
+
+<!-- Screenshot: Navbar when signed in -->
+![nav-signed-in](./assets/nav-signed-in.png)
+
 
 ## 🎓 You Do: Personalize your application
 
