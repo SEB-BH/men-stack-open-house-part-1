@@ -115,7 +115,7 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 ![save-changes](./assets/save-changes.png)
 
 ### Connect the Data 
-- Find the listing just like we did in `show` and console.log it.
+- Find the listing just like we did in `show` and console.log it. Remember database calls are asynchronous!
 - Save the returned object as `foundListing`
 - Render Edit with `foundListing`. 
 - Return the error page if it was not found.
@@ -130,17 +130,13 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
     if (!foundListing) {
         return res.status(404).render('error.ejs', { message: 'Listing not found.' })
     }
-    res.render('listings/edit.ejs', { foundListing })
+    res.render('listings/edit.ejs', { listing: foundListing })
 }</code></pre>
-
-<p><strong>Update module.exports</strong></p>
-<pre><code class="language-javascript">module.exports = { index, showNewForm, create, show, edit }</code></pre>
-
-<p><strong>server.js – above the splat</strong></p>
-<pre><code class="language-javascript">app.get('/listings/:listingId/edit', listingsCtrl.edit)</code></pre>
 
 </details>
 <br>
+
+![found-listing](./assets/found-listing.png)
 
 ### Update the View
 
