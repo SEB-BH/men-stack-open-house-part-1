@@ -261,11 +261,13 @@ The Edit form is nearly ready.  Now we need to work on what happens when you pre
 
 ### Connect the Data
 
-- Find the listing; return the error page if it is missing just like we did in our edit function.
-- Build a `listingData` object as you did in Create.
-- Use `Listing.findByIdAndUpdate()` to update the listing.
-- Pass `{ runValidators: true }` so Mongoose checks the schema on updates.
-- Redirect to the Show page.
+Back in the `update` controller, let's actually take our form data and update our listing in the database with it.
+
+- Find the listing like we did in show; return the error page if it is missing just like we did in our edit function. Remember database calls are asynchronous.
+- Use `Listing.findByIdAndUpdate()` to update the listing.  This method takes two arguments: the listing ID, and the new form data. 
+- Redirect to the Show page (remember that route includes the ID).
+
+<!-- - Pass `{ runValidators: true }` so Mongoose checks the schema on updates. -->
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -276,20 +278,12 @@ The Edit form is nearly ready.  Now we need to work on what happens when you pre
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
     }
-
-    const listingData = {}
-    listingData.streetAddress = req.body.streetAddress
-    listingData.city = req.body.city
-    listingData.price = req.body.price
-    listingData.size = req.body.size
-    listingData.image = req.body.image || '/images/property-placeholder.svg'
-    await Listing.findByIdAndUpdate(req.params.listingId, listingData, { runValidators: true })
+    await Listing.findByIdAndUpdate(req.params.listingId, req.body)
     res.redirect(`/listings/${req.params.listingId}`)
 }</code></pre>
 
 </details>
 <br>
-
 
 
 **Check:** Edit the price or size and save. Try removing the image URL. Compare the Show page and Compass.
