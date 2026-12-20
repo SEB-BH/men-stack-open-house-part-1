@@ -136,9 +136,9 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
 
 - Display a message if there are no listings (if our listings array has a length of 0).
 - Create a div with class `listings`.
-- Use EJS to loop through `listings`.
+- Loop through `listings`.
 - Make one article element with class `listing-card` per listing.
-- Show **image**, **street address** as an `h2`, **city and size** as a `p`, and price as a `p` with a class of `price`.
+- Inside the article, show **image**, **street address** as an `h2`, **city and size** as a `p`, and price as a `p` with a class of `price`.
 - Add a View Listing link (class `button`) to `/listings/ID`.
 
 <details>
@@ -161,7 +161,6 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
                     &lt;h2&gt;&lt;%= listing.streetAddress %&gt;&lt;/h2&gt;
                     &lt;p&gt;&lt;%= listing.city %&gt; · &lt;%= listing.size %&gt; m²&lt;/p&gt;
                     &lt;p class="price"&gt;BHD &lt;%= listing.price %&gt;&lt;/p&gt;
-                    &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;"&gt;View Listing&lt;/a&gt;
                 &lt;/article&gt;
             &lt;% }) %&gt;
         &lt;/div&gt;
@@ -172,7 +171,10 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
 </details>
 <br>
 
-**Check:** Refresh Listings. All your data should appear. We will make the View Listing links work in the next section.
+**Check:** Refresh Listings. All your data should appear. **Some listings may be missing images** - you can delete them from your database if it bothers you.
+
+![index](./assets/index.png)
+
 
 ## 3. Style the listing cards
 
@@ -233,3 +235,8 @@ Use flexbox on `.listings` so the cards sit side by side. Let the cards wrap.
 <br>
 
 **Check:** Make the browser narrower. Your cards should wrap without overflowing.
+
+
+
+
+<!--                     &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;"&gt;View Listing&lt;/a&gt; -->
