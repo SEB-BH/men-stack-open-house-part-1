@@ -127,7 +127,7 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
     const foundListing = await Listing.findById(req.params.listingId)
     console.log(foundListing)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     res.render('listings/edit.ejs', { listing: foundListing })
 }</code></pre>
@@ -177,44 +177,36 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 
 **Check:** Click Edit Listing. The existing values should appear in the form. Do not submit yet.
 
+![prepopulated](./assets/prepopulated.png)
+
 ## 2. Save changes
 
 <!-- Screenshot: 19-updated-listing.png — Show page with updated price or size after saving changes. -->
 
 ### Connect it with a Controller
 
-The Edit form is ready. Create an `update` function.
+The Edit form is nearly ready.  Now we need to work on what happens when you press the 'Save Changes' button.
 
-- Find the listing; return the error page if it is missing.
-- Build a `listingData` object as you did in Create.
-- Use `Listing.findByIdAndUpdate()` to update the listing.
-- Pass `{ runValidators: true }` so Mongoose checks the schema on updates.
-- Redirect to the Show page.
+- Create an `update` function.
+- Res.send a message stating "The form submitted successfully"
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/listings.js – add</strong></p>
-<pre><code class="language-javascript">const update = async (req, res) =&gt; {
-    const foundListing = await Listing.findById(req.params.listingId)
-    if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
-    }
-
-    const listingData = {}
-    listingData.streetAddress = req.body.streetAddress
-    listingData.city = req.body.city
-    listingData.price = req.body.price
-    listingData.size = req.body.size
-    listingData.image = req.body.image || '/images/property-placeholder.svg'
-    await Listing.findByIdAndUpdate(req.params.listingId, listingData, { runValidators: true })
-    res.redirect(`/listings/${req.params.listingId}`)
+<pre><code class="language-javascript">const update = (req, res) =&gt; {
+    res.send('The form submitted successfully')
 }</code></pre>
 
 </details>
 <br>
 
 ### Export and add the route
+
+- Export the `update` function.
+- Add a route to `server.js` that will run this function.
+- This function will eventually need to update a specific listing in the database, so it will need that listing's ID.
+- Use our [Route Chart](../listing-model/README.md#3-keep-this-route-chart-nearby) for help.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -230,8 +222,75 @@ The Edit form is ready. Create an `update` function.
 
 ### Update the View
 
-- Change the action to `/listings/<%= foundListing._id %>?_method=PUT`.
-- Keep method POST.
+- Change the action so that it matches our new route and uses `methodOverride` middleware.
+- Keep the form method POST.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>views/listings/edit.ejs</strong></p>
+<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
+&lt;body&gt;
+    &lt;%- include('../partials/nav') %&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Edit Listing&lt;/h1&gt;
+        &lt;form action="/listings/&lt;%= foundListing._id %&gt;?_method=PUT" method="POST"&gt;
+            &lt;label for="streetAddress"&gt;Street Address&lt;/label&gt;
+            &lt;input id="streetAddress" name="streetAddress" type="text" value="&lt;%= foundListing.streetAddress %&gt;" required&gt;
+
+            &lt;label for="city"&gt;City / Area&lt;/label&gt;
+            &lt;input id="city" name="city" type="text" value="&lt;%= foundListing.city %&gt;" required&gt;
+
+            &lt;label for="price"&gt;Price (BHD)&lt;/label&gt;
+            &lt;input id="price" name="price" type="number" value="&lt;%= foundListing.price %&gt;" min="0" step="0.001" required&gt;
+
+            &lt;label for="size"&gt;Size (m²)&lt;/label&gt;
+            &lt;input id="size" name="size" type="number" value="&lt;%= foundListing.size %&gt;" min="1" step="1" required&gt;
+
+            &lt;label for="image"&gt;Image URL (optional)&lt;/label&gt;
+            &lt;input id="image" name="image" type="text" value="&lt;%= foundListing.image %&gt;" placeholder="https://images.pexels.com/..."&gt;
+
+            &lt;button type="submit"&gt;Save Changes&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</details>
+<br>
+
+### Connect the Data
+
+- Find the listing; return the error page if it is missing just like we did in our edit function.
+- Build a `listingData` object as you did in Create.
+- Use `Listing.findByIdAndUpdate()` to update the listing.
+- Pass `{ runValidators: true }` so Mongoose checks the schema on updates.
+- Redirect to the Show page.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add</strong></p>
+<pre><code class="language-javascript">const update = async (req, res) =&gt; {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
+
+    const listingData = {}
+    listingData.streetAddress = req.body.streetAddress
+    listingData.city = req.body.city
+    listingData.price = req.body.price
+    listingData.size = req.body.size
+    listingData.image = req.body.image || '/images/property-placeholder.svg'
+    await Listing.findByIdAndUpdate(req.params.listingId, listingData, { runValidators: true })
+    res.redirect(`/listings/${req.params.listingId}`)
+}</code></pre>
+
+</details>
+<br>
+
+
 
 **Check:** Edit the price or size and save. Try removing the image URL. Compare the Show page and Compass.
 
