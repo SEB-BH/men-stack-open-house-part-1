@@ -1,0 +1,315 @@
+{
+  "org": {
+    "friendlyName": "Modular Curriculum All Courses",
+    "name": "modular-curriculum-all-courses"
+  },
+  "repo": {
+    "friendlyName": "Open House I — Styling and CRUD",
+    "name": "men-stack-open-house-part-1",
+    "type": "Lesson",
+    "about": "Build a styled property listing application from your MEN auth template. Practice full CRUD and protect data-changing routes before learning about data relationships.",
+    "starterCode": "",
+    "solutionCode": "",
+    "deployedSite": ""
+  },
+  "courses": [
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Clone and run the auth template",
+          "learningObjective": "start a working copy of the current auth template.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Plan features and repeat the MVC workflow",
+          "learningObjective": "break a full-stack application into small features.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: Style the Auth Template",
+          "dirName": "style-the-template",
+          "type": "Content",
+          "skill": "Create a shared navbar and style the existing pages",
+          "learningObjective": "style the current auth template with reusable CSS.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Error Messages and the 404 Page",
+          "dirName": "error-pages",
+          "type": "Content",
+          "skill": "Render error views and use a named splat route",
+          "learningObjective": "give users clear feedback when a request fails or a page does not exist.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 1 – Listing Model",
+          "dirName": "listing-model",
+          "type": "Content",
+          "skill": "Define the Listing schema and prepare MVC files",
+          "learningObjective": "create the Listing model and prepare our MVC files.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 2 – Index and New Pages",
+          "dirName": "listing-pages",
+          "type": "Content",
+          "skill": "Build and render two page views",
+          "learningObjective": "build the Index and New pages and connect their GET routes.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 3 – Create and Read All",
+          "dirName": "listing-create-and-index",
+          "type": "Content",
+          "skill": "Save listings and display reusable cards",
+          "learningObjective": "save new listing documents and display them on the Index page.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 4 – Read One Listing",
+          "dirName": "listing-show",
+          "type": "Content",
+          "skill": "Build a Show page and dynamic route",
+          "learningObjective": "display a single property using its ID.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 5 – Update and Delete",
+          "dirName": "listing-edit-and-delete",
+          "type": "Content",
+          "skill": "Pre-fill forms and use method override",
+          "learningObjective": "update and delete a listing using its ID.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 6 – Protect CRUD",
+          "dirName": "listing-protection",
+          "type": "Content",
+          "skill": "Protect routes and hide unavailable actions",
+          "learningObjective": "restrict Create, Update, and Delete to signed-in users.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Level Up: Branding",
+          "dirName": "branding",
+          "type": "Level Up content",
+          "skill": "Add a favicon, SVG logo, and gradient",
+          "learningObjective": "personalize the branding without changing any app functionality.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Level Up: Loading Spinner",
+          "dirName": "loader",
+          "type": "Level Up content",
+          "skill": "Animate a CSS circle and optionally show it during form submissions",
+          "learningObjective": "add optional loading feedback without changing existing routes or forms.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    },
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Clone and run the auth template",
+          "learningObjective": "start a working copy of the current auth template.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Plan features and repeat the MVC workflow",
+          "learningObjective": "break a full-stack application into small features.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: Style the Auth Template",
+          "dirName": "style-the-template",
+          "type": "Content",
+          "skill": "Create a shared navbar and style the existing pages",
+          "learningObjective": "style the current auth template with reusable CSS.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Error Messages and the 404 Page",
+          "dirName": "error-pages",
+          "type": "Content",
+          "skill": "Render error views and use a named splat route",
+          "learningObjective": "give users clear feedback when a request fails or a page does not exist.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 1 – Listing Model",
+          "dirName": "listing-model",
+          "type": "Content",
+          "skill": "Define the Listing schema and prepare MVC files",
+          "learningObjective": "create the Listing model and prepare our MVC files.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 2 – Index and New Pages",
+          "dirName": "listing-pages",
+          "type": "Content",
+          "skill": "Build and render two page views",
+          "learningObjective": "build the Index and New pages and connect their GET routes.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 3 – Create and Read All",
+          "dirName": "listing-create-and-index",
+          "type": "Content",
+          "skill": "Save listings and display reusable cards",
+          "learningObjective": "save new listing documents and display them on the Index page.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 4 – Read One Listing",
+          "dirName": "listing-show",
+          "type": "Content",
+          "skill": "Build a Show page and dynamic route",
+          "learningObjective": "display a single property using its ID.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 5 – Update and Delete",
+          "dirName": "listing-edit-and-delete",
+          "type": "Content",
+          "skill": "Pre-fill forms and use method override",
+          "learningObjective": "update and delete a listing using its ID.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "🎓 You Do: 6 – Protect CRUD",
+          "dirName": "listing-protection",
+          "type": "Content",
+          "skill": "Protect routes and hide unavailable actions",
+          "learningObjective": "restrict Create, Update, and Delete to signed-in users.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Level Up: Branding",
+          "dirName": "branding",
+          "type": "Level Up content",
+          "skill": "Add a favicon, SVG logo, and gradient",
+          "learningObjective": "personalize the branding without changing any app functionality.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Level Up: Loading Spinner",
+          "dirName": "loader",
+          "type": "Level Up content",
+          "skill": "Animate a CSS circle and optionally show it during form submissions",
+          "learningObjective": "add optional loading feedback without changing existing routes or forms.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    }
+  ]
+}

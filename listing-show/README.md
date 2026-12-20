@@ -1,0 +1,92 @@
+<h1>
+  <span class="headline">Open House I — Styling and CRUD</span>
+  <span class="subhead">🎓 You Do: 4 – Read One Listing</span>
+</h1>
+
+**Learning objective:** By the end of this lesson, students will be able to display a single property using its ID.
+
+
+## 1. Build the Show page
+
+<!-- Screenshot: 17-listing-show.png — Show page for one listing with address, photo, city, size and price; no Edit or Delete yet. -->
+
+### Create the View
+
+Create `views/listings/show.ejs`.
+
+- Include the shared partials and main.
+- Display the address, image, city, size, and price of `foundListing`.
+- Give the image class `property-image` and the price class `price`.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>views/listings/show.ejs</strong></p>
+<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
+&lt;body&gt;
+    &lt;%- include('../partials/nav') %&gt;
+    &lt;main&gt;
+        &lt;h1&gt;&lt;%= foundListing.streetAddress %&gt;&lt;/h1&gt;
+        &lt;img class="property-image" src="&lt;%= foundListing.image %&gt;" alt="Property at &lt;%= foundListing.streetAddress %&gt;"&gt;
+        &lt;p&gt;&lt;%= foundListing.city %&gt; · &lt;%= foundListing.size %&gt; m²&lt;/p&gt;
+        &lt;p class="price"&gt;BHD &lt;%= foundListing.price %&gt;&lt;/p&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</details>
+<br>
+
+### Render it with a Controller
+
+Create a `show` function. Find a listing with `Listing.findById(req.params.listingId)` and pass it to the view. If the listing doesn't exist, return our error page instead.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add</strong></p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+    }
+    res.render('listings/show.ejs', { foundListing })
+}</code></pre>
+
+</details>
+<br>
+
+### Export and add the route
+
+Add the route **after** `/listings/new` but **before** the splat, so Express does not mistake "new" for an ID.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>Update module.exports</strong></p>
+<pre><code class="language-javascript">module.exports = { index, showNewForm, create, show }</code></pre>
+
+<p><strong>server.js</strong></p>
+<pre><code class="language-javascript">app.get('/listings/:listingId', listingsCtrl.show)</code></pre>
+
+</details>
+<br>
+
+## 2. Style the Show image
+
+Give the property image a larger width than the card images without stretching it.
+
+<details>
+<summary><strong>💡 Suggested CSS</strong></summary>
+
+<p><strong>public/style.css – append</strong></p>
+<pre><code class="language-css">.property-image {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 0.5rem;
+}</code></pre>
+
+</details>
+<br>
+
+**Check:** Open two different listings from Index. Confirm the correct data appears. If a valid-shaped listing ID no longer exists, you should see the error page. An invalid ObjectId format or unexpected database exception is still handled by Express’s default error response.
