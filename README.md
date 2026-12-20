@@ -13,7 +13,7 @@ Build a styled property listing application from your MEN auth template. Practic
 | --- | --- |
 | [Setup](./setup/README.md) | Clone and run the auth template |
 | [Concepts](./concepts/README.md) | Plan features and repeat the MVC workflow |
-| [🎓 You Do: Style the Auth Template](./style-the-template/README.md) | Create a shared navbar and style the existing pages |
+| [Style the Auth Template](./style-the-template/README.md) | Create a shared navbar and style the existing pages |
 | [Error Messages and the 404 Page](./error-pages/README.md) | Render error views and use a named splat route |
 | [🎓 You Do: 1 – Listing Model](./listing-model/README.md) | Define the Listing schema and prepare MVC files |
 | [🎓 You Do: 2 – Index and New Pages](./listing-pages/README.md) | Build and render two page views |
