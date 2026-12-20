@@ -8,6 +8,8 @@
 
 ## 1. Create an error message page
 
+![username-taken](./assets/username-taken.png)
+
 When a user enters the wrong password, our auth controller currently sends plain text. Let's give the message a page of its own.
 
 <!-- Screenshot: 06-login-error.png — Styled or unstyled error page after entering an incorrect password, with navigation and Return home. -->
@@ -79,8 +81,6 @@ Instead of simply sending a message, let's use our new error page to render a mo
 <br>
 
 `message` is just data we pass to EJS. The page is what the user sees. `return` stops the function.
-
-![username-taken](./assets/username-taken.png)
 
 ### Optional: style the alert
 
