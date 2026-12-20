@@ -110,7 +110,7 @@ A user might type a URL that does not exist.
 
 <!-- Screenshot: 07-page-not-found.png — The 404 page with localhost:3000/not-a-page visible in the address bar. -->
 
-### Create the View
+<!-- ### Create the View
 
 Create `views/404.ejs`.
 
@@ -134,7 +134,9 @@ Create `views/404.ejs`.
 &lt;/html&gt;</code></pre>
 
 </details>
-<br>
+<br> -->
+
+We can actually re-use our current error page to handle 404s as well!
 
 ### Render it with a route
 
@@ -142,7 +144,7 @@ At the **bottom of your routes** in `server.js`, before `app.listen()`, add:
 
 ```javascript
 app.get('/*splat', (req, res) => {
-    res.status(404).render('404.ejs')
+    res.render('error.ejs', { message: '404 Page Not Found' })
 })
 ```
 
@@ -151,12 +153,3 @@ The `*splat` is a named wildcard in Express 5. If no earlier GET route matches, 
 > Every new route you add from this point must go **above the splat route**. Otherwise the splat may match first.
 
 **Check:** Visit [http://localhost:3000/not-a-page](http://localhost:3000/not-a-page). Then go to Home and confirm it still works.
-
-## What is the difference?
-
-| Error page | 404 page |
-| --- | --- |
-| A controller finds a problem and passes a message to EJS. | No GET route matches a URL, so our splat route runs. |
-| Example: wrong password. | Example: mistyped page URL. |
-
-The splat does not catch database errors or exceptions inside existing routes. We are handling known problems here; Express still handles unexpected errors by default. We will reuse the message page when a listing is not found or a user is not allowed to edit it.
