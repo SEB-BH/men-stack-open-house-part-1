@@ -106,11 +106,27 @@ if (req.body.image === '') {
 
 <!-- Screenshot: 14-listings-before-css.png — Index page showing listing addresses, photos, prices and links before card layout styles. -->
 
+### Connect the Data
+
+Let's go back to the `index` controller. Use `Listing.find()` to get all the Listings from the database, save the array it returns as `allListings` and pass `allListings` to the view. Remember that database calls are asynchronous!
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – replace index</strong></p>
+<pre><code class="language-javascript">const index = async (req, res) =&gt; {
+    const allListings = await Listing.find()
+    res.render('listings/index.ejs', { allListings })
+}</code></pre>
+
+</details>
+<br>
+
 ### Update the View
 
 In `views/listings/index.ejs`, replace the temporary paragraph.
 
-- Display a message if there are no listings.
+- Display a message if there are no listings (if our Listings array has a length of 0).
 - Create a div with class `listings`.
 - Use EJS to loop through `allListings`.
 - Make one article with class `listing-card` per listing.
@@ -144,22 +160,6 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-### Connect the Data
-
-Replace the `index` controller. Use `Listing.find()` and pass `allListings` to the view. Do not refresh until the controller passes that data.
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>controllers/listings.js – replace index</strong></p>
-<pre><code class="language-javascript">const index = async (req, res) =&gt; {
-    const allListings = await Listing.find()
-    res.render('listings/index.ejs', { allListings })
-}</code></pre>
 
 </details>
 <br>
