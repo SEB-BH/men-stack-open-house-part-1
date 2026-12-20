@@ -301,7 +301,7 @@ In Show, add a form inside `.actions`, below the Edit link. Use POST, the listin
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>views/listings/show.ejs – inside .actions</strong></p>
-<pre><code class="language-html">&lt;form action="/listings/&lt;%= foundListing._id %&gt;?_method=DELETE" method="POST"&gt;
+<pre><code class="language-html">&lt;form action="/listings/&lt;%= listing._id %&gt;?_method=DELETE" method="POST"&gt;
     &lt;button class="delete-button" type="submit"&gt;Delete Listing&lt;/button&gt;
 &lt;/form&gt;</code></pre>
 
@@ -319,7 +319,7 @@ Create `deleteListing`. Find the listing; return the error page if it does not e
 <pre><code class="language-javascript">const deleteListing = async (req, res) =&gt; {
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+        return res.render('error.ejs', { message: 'Listing not found.' })
     }
     await Listing.findByIdAndDelete(req.params.listingId)
     res.redirect('/listings')

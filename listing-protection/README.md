@@ -48,8 +48,8 @@ Wrap your existing `.actions` div in an EJS condition that checks `user`.
 <p><strong>views/listings/show.ejs – replace the .actions div</strong></p>
 <pre><code class="language-html">&lt;% if (user) { %&gt;
     &lt;div class="actions"&gt;
-        &lt;a class="button" href="/listings/&lt;%= foundListing._id %&gt;/edit"&gt;Edit Listing&lt;/a&gt;
-        &lt;form action="/listings/&lt;%= foundListing._id %&gt;?_method=DELETE" method="POST"&gt;
+        &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;/edit"&gt;Edit Listing&lt;/a&gt;
+        &lt;form action="/listings/&lt;%= listing._id %&gt;?_method=DELETE" method="POST"&gt;
             &lt;button class="delete-button" type="submit"&gt;Delete Listing&lt;/button&gt;
         &lt;/form&gt;
     &lt;/div&gt;
