@@ -31,7 +31,9 @@ Create `views/error.ejs`. Include the shared partials and a main element. Add a 
 
 ### Render it with a Controller
 
-Open `controllers/auth.js`. Keep the existing checks and replace the four plain-text responses with these renders:
+Open `controllers/auth.js`. 
+
+Here we have 2 error messages each in our `signUp` function and `signIn` function.
 
 | Where | Message |
 | --- | --- |
@@ -40,22 +42,45 @@ Open `controllers/auth.js`. Keep the existing checks and replace the four plain-
 | Sign In: user not found | Login failed. Please try again. |
 | Sign In: wrong password | Login failed. Please try again. |
 
+For example:
+
+```js
+const signUp = async (req, res) => {
+    
+    const userInDatabase = await User.findOne({ username: req.body.username })
+    
+    if (userInDatabase) {
+        return res.send('Username already taken')
+    }
+    
+    if (req.body.password !== req.body.confirmPassword) {
+        return res.send('Password and Confirm Password must match')
+    }
+    ...
+```
+
+Instead of simply sending a message, let's use our new error page to render a more user-friendly message.  Use `res.render()` and the `locals object` to render our error page AND send the appropriate message text.
+
+![replace](./assets/replace-send-with-render.png)
+
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/auth.js – replace the return inside the username check</strong></p>
-<pre><code class="language-javascript">return res.status(400).render('error.ejs', { message: 'Username already taken.' })</code></pre>
+<pre><code class="language-javascript">return res.render('error.ejs', { message: 'Username already taken.' })</code></pre>
 
 <p><strong>Inside the password mismatch check</strong></p>
-<pre><code class="language-javascript">return res.status(400).render('error.ejs', { message: 'Passwords must match.' })</code></pre>
+<pre><code class="language-javascript">return res.render('error.ejs', { message: 'Passwords must match.' })</code></pre>
 
 <p><strong>Inside both failed sign-in checks</strong></p>
-<pre><code class="language-javascript">return res.status(401).render('error.ejs', { message: 'Login failed. Please try again.' })</code></pre>
+<pre><code class="language-javascript">return res.render('error.ejs', { message: 'Login failed. Please try again.' })</code></pre>
 
 </details>
 <br>
 
-`message` is just data we pass to EJS. The status number tells the browser what happened: 400 means a problem with the request; 401 means authentication failed. The page is what the user sees. `return` stops the function.
+`message` is just data we pass to EJS. The page is what the user sees. `return` stops the function.
+
+![username-taken](./assets/username-taken.png)
 
 ### Optional: style the alert
 
@@ -76,6 +101,8 @@ Try making the message stand out with your danger color, a border and padding. W
 <br>
 
 **Check:** Sign in using an incorrect password. Then try signing up with mismatched passwords.
+
+![taken-styled](./assets/taken-styled.png)
 
 ## 2. Create a 404 page
 
