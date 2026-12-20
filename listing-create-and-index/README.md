@@ -17,27 +17,20 @@ Our New form is ready. Its action is POST `/listings`.
 
 Create a `create` function in `controllers/listings.js`.
 
-- Create a new object called `listingData`.
-- Copy the five listing fields from `req.body`.
+- Console.log `req.body` and see if you're able to see the New Listing form data; send a message "listing created" back to the browser.
+
+
 - Use the placeholder path if the image field is empty.
 - Save with `Listing.create()`.
 - Redirect to `/listings`.
-
-We choose which fields to copy instead of passing all of req.body to the model.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/listings.js – add create</strong></p>
-<pre><code class="language-javascript">const create = async (req, res) =&gt; {
-    const listingData = {}
-    listingData.streetAddress = req.body.streetAddress
-    listingData.city = req.body.city
-    listingData.price = req.body.price
-    listingData.size = req.body.size
-    listingData.image = req.body.image || '/images/property-placeholder.svg'
-    await Listing.create(listingData)
-    res.redirect('/listings')
+<pre><code class="language-javascript">const create = (req, res) =&gt; {
+    console.log(req.body)
+    res.send('created a listing')
 }</code></pre>
 
 </details>
