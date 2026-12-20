@@ -1,73 +1,45 @@
 <h1>
   <span class="headline">Open House I — Styling and CRUD</span>
-  <span class="subhead">🎓 You Do: Style the Auth Template</span>
+  <span class="subhead">Style the Auth Template</span>
 </h1>
 
-**Learning objective:** By the end of this lesson, students will be able to style the current auth template with reusable CSS.
+**Learning objective:** By the end of this lesson, students will be able to apply reusable CSS to a MEN stack application.
 
+## 1. Prepare the static files
 
-We already have Home, Sign In, Sign Up, and Dashboard pages. Let's give them a consistent look. Complete each small task before moving on.
-
-## 1. Connect a stylesheet
-
-### Prepare static files
-
-Create the public folder, CSS file, and images folder.
+Create a folder for our static files and add a stylesheet:
 
 ```bash
-mkdir public
+mkdir -p public/images
 touch public/style.css
-mkdir public/images
 ```
 
-Right click and save [property-placeholder.svg](./assets/property-placeholder.svg) to `public/images/`. We will use it when a listing has no image.
+Download [property-placeholder.svg](./assets/property-placeholder.svg) and save it in `public/images/`. We'll use this image later when a property listing doesn't have a photo.
 
-In `server.js`, check that you already have this middleware before your routes. Add it if it is missing.
+Make sure we have the following middleware in `server.js`:
 
 ```javascript
 app.use(express.static('public'))
 ```
 
-### Link the stylesheet
+Link the stylesheet inside the `<head>` of `views/partials/head.ejs`:
 
-In `views/partials/head.ejs`, change the page title to Open House and link `/style.css` inside the head. Every page already uses this partial.
+```html
+<link rel="stylesheet" href="/style.css">
+```
 
-<details>
-<summary><strong>💡 View solution</strong></summary>
+## 2. Add a stylesheet
 
-<p><strong>views/partials/head.ejs – inside head</strong></p>
-<pre><code class="language-html">&lt;title&gt;Open House&lt;/title&gt;
-&lt;link rel="stylesheet" href="/style.css"&gt;</code></pre>
+Let's create some reusable styles for our application. Feel free to change any of the CSS to make the website your own!
 
-</details>
-<br>
+Add the following to `public/style.css`:
 
-**Check:** Give your body a temporary background color of red, then refresh your page to check that your stylesheet is connected. Delete this rule after confirming.
+```css
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Manrope:wght@700&display=swap');
 
-## 2. Create a brand palette
+/* Color palette */
 
-<!-- Screenshot: 01-theme.png — Home page immediately after choosing the font and background (before adding the navbar). -->
-
-### Create color variables
-
-Pick your palette. You can use [Coolors](https://coolors.co/palettes/trending) to find inspiration. Keep these variable names, but choose your own values.  Define these variabes in an `html` rule, for example: `html {--primary: #005f73;}`
-
-| Variable | What we use it for |
-| --- | --- |
-| `--primary` | Main brand color and buttons |
-| `--secondary` | A second dark color |
-| `--accent` | Small accents |
-| `--background` | Page background |
-| `--surface` | Cards and light text on dark backgrounds in our example |
-| `--text` | Regular text |
-| `--border` | Borders |
-| `--danger` | Errors and delete buttons |
-
-<details>
-<summary><strong>💡 Suggested palette</strong></summary>
-
-<p><strong>public/style.css – after the font import</strong></p>
-<pre><code class="language-css">html {
+html {
     --primary: #005f73;
     --secondary: #001219;
     --accent: #ee9b00;
@@ -76,23 +48,11 @@ Pick your palette. You can use [Coolors](https://coolors.co/palettes/trending) t
     --text: #001219;
     --border: #d4ded9;
     --danger: #9b2226;
-}</code></pre>
+}
 
-</details>
-<br>
+/* General styles */
 
-### Style the page
-
-- Remove the body's default margin.
-- Use your background and text colors.
-- Give the main content some space around it.
-- Set `box-sizing: border-box` so padding and borders fit inside the width you set.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – append</strong></p>
-<pre><code class="language-css">* {
+* {
     box-sizing: border-box;
 }
 
@@ -107,155 +67,23 @@ main {
     width: 90%;
     max-width: 1100px;
     margin: 2rem auto;
-}</code></pre>
+}
 
-</details>
-<br>
-
-### Choose a Google Font
-
-Pick a font from [Google Fonts](https://fonts.google.com/). Add its import at the top of `public/style.css`. We will use it in the body rule below.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – first line</strong></p>
-<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;display=swap');</code></pre>
-
-</details>
-<br>
-
-Want two fonts? For example, use Manrope for headings and DM Sans for regular text. This is optional.
-
-<details>
-<summary><strong>💡 Optional header only font</strong></summary>
-
-<p><strong>Add the second import at the top of public/style.css</strong></p>
-<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Manrope:wght@700&amp;display=swap');</code></pre>
-
-<p><strong>Add after your CSS imports</strong></p>
-<pre><code class="language-css">h1, h2, h3 {
+h1, h2, h3 {
     font-family: "Manrope", sans-serif;
-}</code></pre>
+}
 
-</details>
-<br>
+a {
+    color: var(--primary);
+}
 
+img {
+    max-width: 100%;
+}
 
-**Check:** Refresh the Home page. The font and background should change. We will add the main element next.
+/* Navbar */
 
-![font-palette](./assets/font-palete.png)
-
-## 3. Create the navbar
-
-<!-- Screenshot: 02-navbar-guest.png — Home page signed out, showing the Open House brand, Sign Up, Sign In, and centered main content. -->
-<!-- Screenshot: 03-navbar-user.png — Home page signed in, showing the brand, Dashboard, and Sign Out. -->
-
-### Create the View
-
-Create `views/partials/nav.ejs`.
-
-- Use a `nav` element.
-- Make a link to Home with the class `brand`.
-- Put the navigation links in a div with class `nav-links`.
-- Show Dashboard and Sign Out when `user` exists. Otherwise, show Sign Up and Sign In.
-- Use your existing Sign Out form (it sends a DELETE request using method override).
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/partials/nav.ejs</strong></p>
-<pre><code class="language-html">&lt;nav&gt;
-    &lt;a class="brand" href="/"&gt;Open House&lt;/a&gt;
-    &lt;div class="nav-links"&gt;
-        &lt;% if (user) { %&gt;
-            &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;
-            &lt;form action="/auth/signout?_method=DELETE" method="POST"&gt;
-                &lt;button type="submit"&gt;Sign Out&lt;/button&gt;
-            &lt;/form&gt;
-        &lt;% } else { %&gt;
-            &lt;a href="/auth/signup"&gt;Sign Up&lt;/a&gt;
-            &lt;a href="/auth/signin"&gt;Sign In&lt;/a&gt;
-        &lt;% } %&gt;
-    &lt;/div&gt;
-&lt;/nav&gt;</code></pre>
-
-</details>
-<br>
-
-### Add it to existing pages
-
-Include the nav partial just inside `body`. Wrap each page's content in a `main` tag. Move the old authentication links and Sign Out form out of Home (we have them in the navbar now).
-
-Start with Home.
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/home.ejs</strong></p>
-<pre><code class="language-html">&lt;%- include('./partials/head') %&gt;
-&lt;body&gt;
-    &lt;%- include('./partials/nav') %&gt;
-    &lt;main&gt;
-        &lt;% if (user) { %&gt;
-            &lt;h1&gt;Welcome, &lt;%= user.username %&gt;!&lt;/h1&gt;
-        &lt;% } else { %&gt;
-            &lt;h1&gt;Welcome to Open House!&lt;/h1&gt;
-        &lt;% } %&gt;
-        &lt;p&gt;Find your next home.&lt;/p&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-Do the same on Dashboard, Sign In, and Sign Up. Use the appropriate relative path: `./partials/nav` from Dashboard and `../partials/nav` from the auth folder.
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/dashboard.ejs</strong></p>
-<pre><code class="language-html">&lt;%- include('./partials/head') %&gt;
-&lt;body&gt;
-    &lt;%- include('./partials/nav') %&gt;
-    &lt;main&gt;
-        &lt;h1&gt;&lt;%= user.username %&gt;'s Dashboard&lt;/h1&gt;
-        &lt;p&gt;Only signed-in users can see this page.&lt;/p&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-For both auth pages, keep the existing form code. Just add the partial and main wrapper.
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/auth/sign-in.ejs and views/auth/sign-up.ejs – page structure</strong></p>
-<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
-&lt;body&gt;
-    &lt;%- include('../partials/nav') %&gt;
-    &lt;main&gt;
-        &lt;!-- Keep the existing heading and form here. --&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-### Style the navbar
-
-Give the navbar a background and use flexbox to arrange the brand and the links. Use flexbox inside `.nav-links` too, so the links stay next to each other. Allow them to wrap when the window gets narrow.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – append</strong></p>
-<pre><code class="language-css">nav {
+nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -275,8 +103,8 @@ nav a:hover {
 }
 
 .brand {
-    font-weight: bold;
     font-size: 1.25rem;
+    font-weight: bold;
 }
 
 .nav-links {
@@ -284,121 +112,40 @@ nav a:hover {
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-}</code></pre>
+}
 
-</details>
-<br>
+/* Forms */
 
-**Check:** Sign in and sign out. Make sure the correct links appear. Try a narrow browser window.
-
-## 4. Style the forms
-
-<!-- Screenshot: 04-sign-in.png — Sign In page showing the styled form and submit button. -->
-<!-- Screenshot: 05-sign-up.png — Sign Up page showing all three fields and matching form/button styling. -->
-
-### Update the Views
-
-In Sign In and Sign Up, give the inputs proper labels. Replace text before each input with a label; make its `for` match the input's `id`. Keep the form actions, methods, and names the same.
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/auth/sign-in.ejs</strong></p>
-<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
-&lt;body&gt;
-    &lt;%- include('../partials/nav') %&gt;
-    &lt;main&gt;
-        &lt;h1&gt;Sign In&lt;/h1&gt;
-        &lt;form action="/auth/signin" method="POST"&gt;
-            &lt;label for="username"&gt;Username&lt;/label&gt;
-            &lt;input type="text" id="username" name="username" required&gt;
-
-            &lt;label for="password"&gt;Password&lt;/label&gt;
-            &lt;input type="password" id="password" name="password" required&gt;
-
-            &lt;button type="submit"&gt;Sign In&lt;/button&gt;
-        &lt;/form&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-<details>
-<summary><strong>💡 View solution</strong></summary>
-
-<p><strong>views/auth/sign-up.ejs</strong></p>
-<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
-&lt;body&gt;
-    &lt;%- include('../partials/nav') %&gt;
-    &lt;main&gt;
-        &lt;h1&gt;Create an account&lt;/h1&gt;
-        &lt;form action="/auth/signup" method="POST"&gt;
-            &lt;label for="username"&gt;Username&lt;/label&gt;
-            &lt;input type="text" id="username" name="username" required&gt;
-
-            &lt;label for="password"&gt;Password&lt;/label&gt;
-            &lt;input type="password" id="password" name="password" required&gt;
-
-            &lt;label for="confirmPassword"&gt;Confirm Password&lt;/label&gt;
-            &lt;input type="password" id="confirmPassword" name="confirmPassword" required&gt;
-
-            &lt;button type="submit"&gt;Sign Up&lt;/button&gt;
-        &lt;/form&gt;
-    &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-</details>
-<br>
-
-### Style the form controls
-
-- Limit the width of forms inside main.
-- Put each input on a new line.
-- Give inputs and textareas comfortable padding, a border, and space underneath.
-- Keep field text readable.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – append</strong></p>
-<pre><code class="language-css">main form {
+main form {
     max-width: 450px;
+}
+
+main form br {
+    display: none;
 }
 
 input, textarea {
     display: block;
     width: 100%;
     padding: 0.75rem;
-    margin: 0.25rem 0 1rem;
+    margin-bottom: 1rem;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     font: inherit;
-}</code></pre>
+}
 
-</details>
-<br>
+/* Buttons */
 
-### Style buttons
-
-Give buttons a consistent color, padding, and border radius. Include `.button` in the selector so later we can style links like buttons. Change their appearance on hover. Make the Sign Out button easy to see on the navbar.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – append</strong></p>
-<pre><code class="language-css">button, .button {
+button, .button {
     display: inline-block;
     padding: 0.75rem 1rem;
     background: var(--primary);
     color: var(--surface);
-    border: 0;
+    border: none;
     border-radius: 0.5rem;
     font: inherit;
-    text-decoration: none;
     cursor: pointer;
+    text-decoration: none;
 }
 
 button:hover, .button:hover {
@@ -409,11 +156,132 @@ button:hover, .button:hover {
 nav button {
     background: var(--surface);
     color: var(--primary);
-}</code></pre>
+}
+```
+
+By styling elements such as `input`, `form` and `button`, our existing pages will automatically receive these styles.
+
+## 3. Create a navbar
+
+Create `views/partials/nav.ejs`.
+
+<!-- Screenshot: Navbar when signed out -->
+
+<!-- Screenshot: Navbar when signed in -->
+
+Our navbar should contain:
+
+- A brand name (Open House) that links to Home.
+- Sign Up and Sign In links when a user is signed out.
+- Dashboard and Sign Out when a user is signed in.
+
+We'll use the EJS conditional and Sign Out form from our existing Home page.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<pre><code class="language-html">&lt;nav&gt;
+    &lt;a class="brand" href="/"&gt;Open House&lt;/a&gt;
+
+    &lt;div class="nav-links"&gt;
+        &lt;% if (user) { %&gt;
+            &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;
+
+            &lt;form action="/auth/signout?_method=DELETE" method="POST"&gt;
+                &lt;button type="submit"&gt;Sign Out&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;% } else { %&gt;
+            &lt;a href="/auth/signup"&gt;Sign Up&lt;/a&gt;
+            &lt;a href="/auth/signin"&gt;Sign In&lt;/a&gt;
+        &lt;% } %&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
 
 </details>
-<br>
 
-**Check:** Test both auth forms. Confirm the navbar and form buttons work. Do not remove the browser's keyboard focus outline.
+## 4. Update our existing pages
 
-Commit your changes. You can change your design at any time. Optional favicon, logo, and gradient instructions are in the [branding level-up](../branding/README.md).
+Add the navbar partial immediately after the opening `<body>` tag on each page. Wrap the remaining page content in a `<main>` element.
+
+Since our authentication links and Sign Out form are now in the navbar, we can simplify the content of our Home page.
+
+### `views/home.ejs`
+
+```html
+<%- include('./partials/head') %>
+<body>
+    <%- include('./partials/nav') %>
+
+    <main>
+        <% if (user) { %>
+            <h1>Welcome, <%= user.username %>!</h1>
+        <% } else { %>
+            <h1>Welcome to Open House!</h1>
+        <% } %>
+
+        <p>Find your next home.</p>
+    </main>
+</body>
+</html>
+```
+
+Make the same structural changes to:
+
+- `views/dashboard.ejs`
+- `views/auth/sign-in.ejs`
+- `views/auth/sign-up.ejs`
+
+Remember to use the correct relative path to the navbar partial!
+
+You do not need to change the existing forms, inputs, or controller functions.
+
+## 🎓 You Do: Personalize your application
+
+<!-- Screenshot: Styled Home page -->
+
+<!-- Screenshot: Styled Sign In page -->
+
+<!-- Screenshot: Styled Sign Up page -->
+
+Make the application your own by choosing a color palette and fonts.
+
+### Color palettes
+
+Change the values of your CSS variables to create a different theme. Keep the variable names the same.
+
+| Theme | Primary | Secondary | Accent | Background |
+| --- | --- | --- | --- | --- |
+| Teal & Gold | `#005f73` | `#001219` | `#ee9b00` | `#f7f8f5` |
+| Desert Terracotta | `#9b2226` | `#542521` | `#e9d8a6` | `#faf4ed` |
+| Coastal Navy | `#264653` | `#142c38` | `#f4a261` | `#f0f5f7` |
+| Garden Olive | `#3c573b` | `#233524` | `#e9c46a` | `#f4f5ed` |
+| Dusty Rose | `#805568` | `#523443` | `#f4acb7` | `#fff5f7` |
+
+Find more inspiration at [Coolors](https://coolors.co/palettes/trending).
+
+### Google Font combinations
+
+Using one font for headings and another for regular text can give your website more personality.
+
+| Heading font | Body font | Style |
+| --- | --- | --- |
+| Manrope | DM Sans | Modern |
+| Playfair Display | Lato | Elegant |
+| Space Grotesk | Inter | Contemporary |
+| Cormorant Garamond | Montserrat | Luxury |
+| Outfit | Nunito | Friendly |
+
+Explore more fonts at [Google Fonts](https://fonts.google.com/).
+
+## Test your work
+
+- Visit Home, Sign In, Sign Up and Dashboard.
+- Sign in and sign out to check the navbar.
+- Resize your browser to check your layout.
+
+When you are happy with your styling, commit your changes!
+
+```bash
+git add .
+git commit -m "Style the auth template"
+```
