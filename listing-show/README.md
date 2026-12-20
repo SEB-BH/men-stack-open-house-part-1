@@ -10,13 +10,14 @@
 
 <!-- Screenshot: 17-listing-show.png — Show page for one listing with address, photo, city, size and price; no Edit or Delete yet. -->
 
+We'd like for the user to be able to click on a listing to view more details about that listing.
+
 ### Create the View
 
 Create `views/listings/show.ejs`.
 
 - Include the shared partials and main.
-- Display the address, image, city, size, and price of `foundListing`.
-- Give the image class `property-image` and the price class `price`.
+- Add a temporary `h1` that says 'Show Page' for now.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -26,10 +27,7 @@ Create `views/listings/show.ejs`.
 &lt;body&gt;
     &lt;%- include('../partials/nav') %&gt;
     &lt;main&gt;
-        &lt;h1&gt;&lt;%= foundListing.streetAddress %&gt;&lt;/h1&gt;
-        &lt;img class="property-image" src="&lt;%= foundListing.image %&gt;" alt="Property at &lt;%= foundListing.streetAddress %&gt;"&gt;
-        &lt;p&gt;&lt;%= foundListing.city %&gt; · &lt;%= foundListing.size %&gt; m²&lt;/p&gt;
-        &lt;p class="price"&gt;BHD &lt;%= foundListing.price %&gt;&lt;/p&gt;
+        &lt;h1&gt;Show Page&lt;/h1&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -72,9 +70,11 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
 </details>
 <br>
 
-### Update the View
+### Connect the Data
 
-- Add a 'View Listing' button to each listing card.
+### Add Navigation
+
+- Add a 'View Listing' button to each listing car in `views/listings/index.ejs`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -100,6 +100,33 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
                 &lt;/article&gt;
             &lt;% }) %&gt;
         &lt;/div&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</details>
+<br>
+
+
+### Update the View
+
+Inside `views/listings/show.ejs`.
+
+- Display the address, image, city, size, and price of `foundListing`.
+- Give the image class `property-image` and the price class `price`.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>views/listings/show.ejs</strong></p>
+<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
+&lt;body&gt;
+    &lt;%- include('../partials/nav') %&gt;
+    &lt;main&gt;
+        &lt;h1&gt;&lt;%= foundListing.streetAddress %&gt;&lt;/h1&gt;
+        &lt;img class="property-image" src="&lt;%= foundListing.image %&gt;" alt="Property at &lt;%= foundListing.streetAddress %&gt;"&gt;
+        &lt;p&gt;&lt;%= foundListing.city %&gt; · &lt;%= foundListing.size %&gt; m²&lt;/p&gt;
+        &lt;p class="price"&gt;BHD &lt;%= foundListing.price %&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
