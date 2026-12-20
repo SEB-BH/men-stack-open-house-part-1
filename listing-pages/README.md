@@ -132,7 +132,7 @@ We use `step="0.001"` for BHD and whole square meters for size. Use `type="text"
 
 ### Render it with a Controller
 
-Create and export `showNewForm`; add its GET route.
+Create and export the `showNewForm` function; add its [GET route](../listing-model/README.md#3-keep-this-route-chart-nearby) in `server.js`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -165,3 +165,5 @@ Put an Add Listing link after Listings (outside the user condition for now). We 
 <br>
 
 **Check:** Click Add Listing. The form should display with your existing styles. Try entering a price with decimals. Do not submit yet.
+
+![new-listing](./assets/new-listing.png)
