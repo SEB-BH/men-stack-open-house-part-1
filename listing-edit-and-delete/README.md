@@ -56,18 +56,15 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 
 ### Render it with a Controller
 
-Create `edit` in the listings controller. Find the listing and render Edit with `foundListing`. Return the error page if it was not found.
+- Create `edit` in the listings controller. 
+- Render our new edit form.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/listings.js – add</strong></p>
-<pre><code class="language-javascript">const edit = async (req, res) =&gt; {
-    const foundListing = await Listing.findById(req.params.listingId)
-    if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
-    }
-    res.render('listings/edit.ejs', { foundListing })
+<pre><code class="language-javascript">const edit =  (req, res) =&gt; {
+    res.render('listings/edit.ejs')
 }</code></pre>
 
 <p><strong>Update module.exports</strong></p>
@@ -95,6 +92,28 @@ On Show, add a div with class `actions` under the price. Inside it, add an Edit 
 <br>
 
 ### Connect the Data 
+- Find the listing and render Edit with `foundListing`. Return the error page if it was not found.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add</strong></p>
+<pre><code class="language-javascript">const edit = async (req, res) =&gt; {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
+    }
+    res.render('listings/edit.ejs', { foundListing })
+}</code></pre>
+
+<p><strong>Update module.exports</strong></p>
+<pre><code class="language-javascript">module.exports = { index, showNewForm, create, show, edit }</code></pre>
+
+<p><strong>server.js – above the splat</strong></p>
+<pre><code class="language-javascript">app.get('/listings/:listingId/edit', listingsCtrl.edit)</code></pre>
+
+</details>
+<br>
 
 ### Update the View
 
