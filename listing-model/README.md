@@ -84,6 +84,8 @@ Create `controllers/listings.js`.
 <p><strong>controllers/listings.js</strong></p>
 <pre><code class="language-javascript">const Listing = require('../models/listing')
 
+// controller functions will go here
+
 module.exports = {}</code></pre>
 
 </details>
@@ -102,7 +104,7 @@ Import the controller near `authCtrl` in `server.js`. Call it `listingsCtrl`.
 
 ## 3. Keep this route chart nearby
 
-Create the `views/listings/` folder. We will add the first view in the next section.
+**Create the `views/listings/` folder.** We will add the first view in the next section.
 
 | Page / action | Method | URL | Controller function |
 | --- | --- | --- | --- |
@@ -114,4 +116,4 @@ Create the `views/listings/` folder. We will add the first view in the next sect
 | Update | PUT | `/listings/:listingId` | `update` |
 | Delete | DELETE | `/listings/:listingId` | `deleteListing` |
 
-**Check:** Your server should restart without errors. The listings collection may not appear in Compass until a document is created.
+**Check:** Your server should restart without errors. The listings collection may not appear in Compass until a document (new listing) is created.
