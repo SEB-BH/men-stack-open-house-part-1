@@ -44,42 +44,13 @@ In `views/partials/head.ejs`, change the page title to Open House and link `/sty
 
 **Check:** Give your body a temporary background color of red, then refresh your page to check that your stylesheet is connected. Delete this rule after confirming.
 
-## 2. Choose a font and colors
+## 2. Create a brand palette
 
 <!-- Screenshot: 01-theme.png — Home page immediately after choosing the font and background (before adding the navbar). -->
 
-### Choose a Google Font
-
-Pick a font from [Google Fonts](https://fonts.google.com/). Add its import at the top of `public/style.css`. We will use it in the body rule below.
-
-<details>
-<summary><strong>💡 Suggested CSS</strong></summary>
-
-<p><strong>public/style.css – first line</strong></p>
-<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;display=swap');</code></pre>
-
-</details>
-<br>
-
-Want two fonts? For example, use Manrope for headings and DM Sans for regular text. This is optional.
-
-<details>
-<summary><strong>💡 Optional second font</strong></summary>
-
-<p><strong>Add the second import at the top of public/style.css</strong></p>
-<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Manrope:wght@700&amp;display=swap');</code></pre>
-
-<p><strong>Add after your CSS imports</strong></p>
-<pre><code class="language-css">h1, h2, h3 {
-    font-family: "Manrope", sans-serif;
-}</code></pre>
-
-</details>
-<br>
-
 ### Create color variables
 
-Pick your palette. You can use [Coolors](https://coolors.co/palettes/trending) to find inspiration. Keep these variable names, but choose your own values.
+Pick your palette. You can use [Coolors](https://coolors.co/palettes/trending) to find inspiration. Keep these variable names, but choose your own values.  Define these variabes in an `html` rule, for example: `html {--primary: #005f73;}`
 
 | Variable | What we use it for |
 | --- | --- |
@@ -140,6 +111,36 @@ main {
 
 </details>
 <br>
+
+### Choose a Google Font
+
+Pick a font from [Google Fonts](https://fonts.google.com/). Add its import at the top of `public/style.css`. We will use it in the body rule below.
+
+<details>
+<summary><strong>💡 Suggested CSS</strong></summary>
+
+<p><strong>public/style.css – first line</strong></p>
+<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;display=swap');</code></pre>
+
+</details>
+<br>
+
+Want two fonts? For example, use Manrope for headings and DM Sans for regular text. This is optional.
+
+<details>
+<summary><strong>💡 Optional header only font</strong></summary>
+
+<p><strong>Add the second import at the top of public/style.css</strong></p>
+<pre><code class="language-css">@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;family=Manrope:wght@700&amp;display=swap');</code></pre>
+
+<p><strong>Add after your CSS imports</strong></p>
+<pre><code class="language-css">h1, h2, h3 {
+    font-family: "Manrope", sans-serif;
+}</code></pre>
+
+</details>
+<br>
+
 
 **Check:** Refresh the Home page. The font and background should change. We will add the main element next.
 
