@@ -44,10 +44,10 @@ MONGODB_URI=
 SESSION_SECRET=
 ```
 
-Use a **new database** for this project: `open-house`. Edit your connection string to name your database. If you use local MongoDB, for example:
+Use a **new database** for this project: `open-house`. Edit your connection string to name your database, for example:
 
 ```text
-MONGODB_URI=mongodb://127.0.0.1:27017/open-house
+MONGODB_URI=mongodb+srv://username:password@cluster0.wpv7i.mongodb.net/open-house
 ``` 
 
 Generate a session secret:
@@ -79,4 +79,4 @@ git commit -m "Start Open House from auth template"
 ```
 
 
-> This lesson has two parts. You will continue working in this same application repository in Open House II. Do not create a new application there.
+> This lesson has two parts. You will continue working in this same application repository in Open House II.
