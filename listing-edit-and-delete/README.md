@@ -18,7 +18,6 @@ For the best user experience, the edit form should pre-populate with the details
 
 Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 
-- Give each input a `value` from `foundListing`.
 - Change the `h1` to Edit Listing
 - Change the button text to Save Changes.
 
@@ -117,7 +116,7 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 ### Connect the Data 
 - Find the listing just like we did in `show` and console.log it. Remember database calls are asynchronous!
 - Save the returned object as `foundListing`
-- Render Edit with `foundListing`. 
+- Render Edit and send `foundListing` as `listing` in the locals object. 
 - Return the error page if it was not found.
 
 <details>
@@ -140,8 +139,41 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 
 ### Update the View
 
-- Change the action to `/listings/<%= foundListing._id %>?_method=PUT`.
-- Keep method POST.
+- Give each input a `value` from the `listing` you sent to the view.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>views/listings/edit.ejs</strong></p>
+<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
+&lt;body&gt;
+    &lt;%- include('../partials/nav') %&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Edit Listing&lt;/h1&gt;
+        &lt;form action="/listings" method="POST"&gt;
+            &lt;label for="streetAddress"&gt;Street Address&lt;/label&gt;
+            &lt;input id="streetAddress" name="streetAddress" type="text" value="&lt;%= listing.streetAddress %&gt;" required&gt;
+
+            &lt;label for="city"&gt;City / Area&lt;/label&gt;
+            &lt;input id="city" name="city" type="text" value="&lt;%= listing.city %&gt;" required&gt;
+
+            &lt;label for="price"&gt;Price (BHD)&lt;/label&gt;
+            &lt;input id="price" name="price" type="number" value="&lt;%= listing.price %&gt;" min="0" step="0.001" required&gt;
+
+            &lt;label for="size"&gt;Size (m²)&lt;/label&gt;
+            &lt;input id="size" name="size" type="number" value="&lt;%= listing.size %&gt;" min="1" step="1" required&gt;
+
+            &lt;label for="image"&gt;Image URL (optional)&lt;/label&gt;
+            &lt;input id="image" name="image" type="text" value="&lt;%= listing.image %&gt;" placeholder="https://images.pexels.com/..."&gt;
+
+            &lt;button type="submit"&gt;Save Changes&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</details>
+<br>
 
 **Check:** Click Edit Listing. The existing values should appear in the form. Do not submit yet.
 
@@ -195,6 +227,11 @@ The Edit form is ready. Create an `update` function.
 
 </details>
 <br>
+
+### Update the View
+
+- Change the action to `/listings/<%= foundListing._id %>?_method=PUT`.
+- Keep method POST.
 
 **Check:** Edit the price or size and save. Try removing the image URL. Compare the Show page and Compass.
 
