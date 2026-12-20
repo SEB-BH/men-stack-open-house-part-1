@@ -72,6 +72,41 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
 </details>
 <br>
 
+### Update the View
+
+- Add a 'View Listing' button to each listing card.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>views/listings/index.ejs</strong></p>
+<pre><code class="language-html">&lt;%- include('../partials/head') %&gt;
+&lt;body&gt;
+    &lt;%- include('../partials/nav') %&gt;
+    &lt;main&gt;
+        &lt;h1&gt;Property Listings&lt;/h1&gt;
+        &lt;% if (listings.length === 0) { %&gt;
+            &lt;p&gt;No listings yet.&lt;/p&gt;
+        &lt;% } %&gt;
+
+        &lt;div class="listings"&gt;
+            &lt;% listings.forEach((listing) =&gt; { %&gt;
+                &lt;article class="listing-card"&gt;
+                    &lt;img src="&lt;%= listing.image %&gt;" alt="Property at &lt;%= listing.streetAddress %&gt;"&gt;
+                    &lt;h2&gt;&lt;%= listing.streetAddress %&gt;&lt;/h2&gt;
+                    &lt;p&gt;&lt;%= listing.city %&gt; · &lt;%= listing.size %&gt; m²&lt;/p&gt;
+                    &lt;p class="price"&gt;BHD &lt;%= listing.price %&gt;&lt;/p&gt;
+                    &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;"&gt;View Listing&lt;/a&gt;
+                &lt;/article&gt;
+            &lt;% }) %&gt;
+        &lt;/div&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+</details>
+<br>
+
 ## 2. Style the Show image
 
 Give the property image a larger width than the card images without stretching it.

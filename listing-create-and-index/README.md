@@ -239,3 +239,5 @@ Use flexbox on `.listings` so the cards sit side by side. Let the cards wrap.
 
 
 <!--                     &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;"&gt;View Listing&lt;/a&gt; -->
+
+
