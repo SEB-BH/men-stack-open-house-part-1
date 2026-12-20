@@ -12,6 +12,8 @@
 
 Users need to be able to edit and delete their listings.  As you build edit and delete, ask yourself - can ANY user edit or delete ANY listing?  How can we prevent that?
 
+For the best user experience, the edit form should pre-populate with the details for that listing.
+
 ### Create the View
 
 Create `views/listings/edit.ejs`. Copy the New page as a starting point.
@@ -76,23 +78,47 @@ Create `views/listings/edit.ejs`. Copy the New page as a starting point.
 </details>
 <br>
 
+### Export and add the route
+
+- Remember, we need to eventually pre-populate our form with the listing details, so this route needs the listing id.
+- Use our [Route Chart](../listing-model/README.md#3-keep-this-route-chart-nearby) for help.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>Update module.exports</strong></p>
+<pre><code class="language-javascript">module.exports = { index, showNewForm, create, show, edit }</code></pre>
+
+<p><strong>server.js</strong></p>
+<pre><code class="language-javascript">app.get('/listings/:listingId/edit', listingsCtrl.edit)</code></pre>
+
+</details>
+<br>
+
 ### Add Navigation
 
-On Show, add a div with class `actions` under the price. Inside it, add an Edit Listing link with class `button`.
+- On Show, add a div with class `actions` under the price (still inside the `main` tags). 
+- Inside it, add an Edit Listing link with class `button`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>views/listings/show.ejs</strong></p>
 <pre><code class="language-html">&lt;div class="actions"&gt;
-    &lt;a class="button" href="/listings/&lt;%= foundListing._id %&gt;/edit"&gt;Edit Listing&lt;/a&gt;
+    &lt;a class="button" href="/listings/&lt;%= listing._id %&gt;/edit"&gt;Edit Listing&lt;/a&gt;
 &lt;/div&gt;</code></pre>
 
 </details>
 <br>
 
+![edit-button](./assets/edit-button.png)
+![save-changes](./assets/save-changes.png)
+
 ### Connect the Data 
-- Find the listing and render Edit with `foundListing`. Return the error page if it was not found.
+- Find the listing just like we did in `show` and console.log it.
+- Save the returned object as `foundListing`
+- Render Edit with `foundListing`. 
+- Return the error page if it was not found.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -100,6 +126,7 @@ On Show, add a div with class `actions` under the price. Inside it, add an Edit 
 <p><strong>controllers/listings.js – add</strong></p>
 <pre><code class="language-javascript">const edit = async (req, res) =&gt; {
     const foundListing = await Listing.findById(req.params.listingId)
+    console.log(foundListing)
     if (!foundListing) {
         return res.status(404).render('error.ejs', { message: 'Listing not found.' })
     }
