@@ -37,7 +37,7 @@ Create `views/listings/show.ejs`.
 
 ### Render it with a Controller
 
-Create a `show` function. Find a listing with `Listing.findById(req.params.listingId)` and pass it to the view. If the listing doesn't exist, return our error page instead.
+Create a `show` function. 
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -70,8 +70,6 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
 </details>
 <br>
 
-### Connect the Data
-
 ### Add Navigation
 
 - Add a 'View Listing' button to each listing car in `views/listings/index.ejs`.
@@ -103,6 +101,26 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
+
+</details>
+<br>
+
+### Connect the Data
+
+- Back in the show controller function, find a listing with `Listing.findById()`(don't forget to pass it the ID of the listing); Remember database calls are asynchronous!
+- Save the returned listing as `foundListing` and pass it to the view. If the listing doesn't exist (nothing is returned from `Listing.findById()`), return our error page instead.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add</strong></p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+    const foundListing = await Listing.findById(req.params.listingId)
+    if (!foundListing) {
+        return res.render('error.ejs', { message: 'Listing not found.' })
+    }
+    res.render('listings/show.ejs', { listing: foundListing })
+}</code></pre>
 
 </details>
 <br>
