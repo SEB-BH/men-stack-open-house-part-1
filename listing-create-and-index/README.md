@@ -108,7 +108,12 @@ if (req.body.image === '') {
 
 ### Connect the Data
 
-Let's go back to the `index` controller. Use `Listing.find()` to get all the Listings from the database, save the array it returns as `allListings` and pass `allListings` to the view. Remember that database calls are asynchronous!
+Let's go back to the `index` controller. 
+
+- Use `Listing.find()` to get all the Listings from the database
+- Save the array it returns as `allListings` and pass `allListings` to the view. Remember that database calls are asynchronous!
+- Try console.logging `allListings` to see if you're able to view an array of Listings.
+- Use the locals object to pass the `allListings` to our index view as `listings`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -116,21 +121,24 @@ Let's go back to the `index` controller. Use `Listing.find()` to get all the Lis
 <p><strong>controllers/listings.js – replace index</strong></p>
 <pre><code class="language-javascript">const index = async (req, res) =&gt; {
     const allListings = await Listing.find()
-    res.render('listings/index.ejs', { allListings })
+    console.log(allListings)
+    res.render('listings/index.ejs', { listings: allListings })
 }</code></pre>
 
 </details>
 <br>
 
+![all-listings](./assets/all-listings.png)
+
 ### Update the View
 
 In `views/listings/index.ejs`, replace the temporary paragraph.
 
-- Display a message if there are no listings (if our Listings array has a length of 0).
+- Display a message if there are no listings (if our listings array has a length of 0).
 - Create a div with class `listings`.
-- Use EJS to loop through `allListings`.
-- Make one article with class `listing-card` per listing.
-- Show image, street address, city, size, and price (class `price`).
+- Use EJS to loop through `listings`.
+- Make one article element with class `listing-card` per listing.
+- Show **image**, **street address** as an `h2`, **city and size** as a `p`, and price as a `p` with a class of `price`.
 - Add a View Listing link (class `button`) to `/listings/ID`.
 
 <details>
@@ -142,12 +150,12 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
     &lt;%- include('../partials/nav') %&gt;
     &lt;main&gt;
         &lt;h1&gt;Property Listings&lt;/h1&gt;
-        &lt;% if (allListings.length === 0) { %&gt;
+        &lt;% if (listings.length === 0) { %&gt;
             &lt;p&gt;No listings yet.&lt;/p&gt;
         &lt;% } %&gt;
 
         &lt;div class="listings"&gt;
-            &lt;% allListings.forEach((listing) =&gt; { %&gt;
+            &lt;% listings.forEach((listing) =&gt; { %&gt;
                 &lt;article class="listing-card"&gt;
                     &lt;img src="&lt;%= listing.image %&gt;" alt="Property at &lt;%= listing.streetAddress %&gt;"&gt;
                     &lt;h2&gt;&lt;%= listing.streetAddress %&gt;&lt;/h2&gt;
