@@ -171,9 +171,7 @@ In `views/listings/index.ejs`, replace the temporary paragraph.
 </details>
 <br>
 
-**Check:** Refresh Listings. All your data should appear. **Some listings may be missing images** - you can delete them from your database if it bothers you.
-
-![index](./assets/index.png)
+**Check:** Refresh Listings. All your data should appear. 
 
 
 ## 3. Style the listing cards
@@ -234,8 +232,9 @@ Use flexbox on `.listings` so the cards sit side by side. Let the cards wrap.
 </details>
 <br>
 
-**Check:** Make the browser narrower. Your cards should wrap without overflowing.
+**Check:** Make the browser narrower. Your cards should wrap without overflowing. **Some listings may be missing images** - you can delete them from your database if it bothers you.
 
+![cards](./assets/cards.png)
 
 
 
