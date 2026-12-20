@@ -19,11 +19,6 @@ Create a `create` function in `controllers/listings.js`.
 
 - Console.log `req.body` and see if you're able to see the New Listing form data; send a message "listing created" back to the browser.
 
-
-- Use the placeholder path if the image field is empty.
-- Save with `Listing.create()`.
-- Redirect to `/listings`.
-
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
@@ -37,6 +32,8 @@ Create a `create` function in `controllers/listings.js`.
 <br>
 
 ### Export and add the route
+
+- Export it and add its [route](../listing-model/README.md#3-keep-this-route-chart-nearby) in `server.js`.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -52,9 +49,58 @@ Create a `create` function in `controllers/listings.js`.
 
 ### Test your work
 
-Create at least three listings. Use your own data or [optional sample listings and stock image URLs](../references/sample-listings.md). Leave one image field empty.
+Create at least three listings. Use your own data or [optional sample listings and stock image URLs](../references/sample-listings.md). Try at least one test where you leave the image field empty to see what that looks like in the terminal.
 
-Check them in Compass. The Index is still a temporary page, but the documents should exist.
+### Connect it to the database
+
+Finish the `create` controller function.
+
+- Use the `Listing` model to save to the database with `Listing.create()` (don't forget to pass the form data to your create() method).
+- Don't forget that database calls are asynchronous actions.
+- Console.log your returned Listing object - check for an `_id` and the value of `image` (is our default working?).
+- You can also check [MongoDB Compass](https://www.mongodb.com/) to see if a Listing was saved.
+- Instead of sending a message with `res.send`, redirect to `/listings`.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add create</strong></p>
+<pre><code class="language-javascript">const create = async (req, res) =&gt; {
+    console.log(req.body)
+    const newListing = await Listing.create(req.body)
+    console.log(newListing)
+    res.redirect('/listings')
+}</code></pre>
+
+</details>
+<br>
+
+![empty-string](./assets/empty-string.png)
+
+**UH OH** our saved Listing is showing an empty string for image instead of using our default!  That's because the form is sending an empty string, and MongoDB counts that as text.  So let's update our controller to completely delete the image field if it's empty.  Add the following check to your create controller:
+
+```js
+if (req.body.image === '') {
+    delete req.body.image
+}
+```
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p><strong>controllers/listings.js – add create</strong></p>
+<pre><code class="language-javascript">const create = async (req, res) =&gt; {
+    if (req.body.image === '') {
+        delete req.body.image
+    }
+    const newListing = await Listing.create(req.body)
+    console.log(newListing)
+    res.redirect('/listings')
+}</code></pre>
+
+</details>
+<br>
+
 
 ## 2. Display the Listings
 
