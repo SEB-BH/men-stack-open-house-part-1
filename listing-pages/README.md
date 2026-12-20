@@ -56,9 +56,10 @@ Create `views/listings/index.ejs`.
 </details>
 <br>
 
+
 ### Add Navigation
 
-Add a Listings link inside `.nav-links`, before the user condition, so everyone can see it.
+Add a Listings link inside our nav partial, within the `.nav-links` div, before the user condition, so everyone can see it.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -70,6 +71,8 @@ Add a Listings link inside `.nav-links`, before the user condition, so everyone 
 <br>
 
 **Check:** Click Listings. You should see the heading.
+
+![listings-skeleton](./assets/listings-skeleton.png)
 
 ## 2. Create the New page
 
