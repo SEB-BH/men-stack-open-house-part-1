@@ -37,18 +37,15 @@ Create `views/listings/show.ejs`.
 
 ### Render it with a Controller
 
-Create a `show` function. 
+- Create a `show` function. 
+- Use that function to render show.ejs
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/listings.js – add</strong></p>
-<pre><code class="language-javascript">const show = async (req, res) =&gt; {
-    const foundListing = await Listing.findById(req.params.listingId)
-    if (!foundListing) {
-        return res.status(404).render('error.ejs', { message: 'Listing not found.' })
-    }
-    res.render('listings/show.ejs', { foundListing })
+<pre><code class="language-javascript">const show = (req, res) =&gt; {
+    res.render('listings/show.ejs')
 }</code></pre>
 
 </details>
@@ -56,7 +53,8 @@ Create a `show` function.
 
 ### Export and add the route
 
-Add the route **after** `/listings/new` but **before** the splat, so Express does not mistake "new" for an ID.
+- Add the route **after** `/listings/new` but **before** the splat, so Express does not mistake "new" for an ID.
+- Use our [Route Chart](../listing-model/README.md#3-keep-this-route-chart-nearby) for help.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -72,7 +70,9 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
 
 ### Add Navigation
 
-- Add a 'View Listing' button to each listing car in `views/listings/index.ejs`.
+- Add a 'View Listing' link to the bottom of each listing card in `views/listings/index.ejs`.
+- Be sure to include the Listing's ID in the route.
+- Give it a class name of `button` so it will be styled like a button.
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
@@ -104,6 +104,10 @@ Add the route **after** `/listings/new` but **before** the splat, so Express doe
 
 </details>
 <br>
+
+![view-listings](./assets/view-listing.png)
+
+![show](./assets/show-page.png)
 
 ### Connect the Data
 
