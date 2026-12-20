@@ -111,14 +111,17 @@ Create `views/listings/show.ejs`.
 
 ### Connect the Data
 
-- Back in the show controller function, find a listing with `Listing.findById()`(don't forget to pass it the ID of the listing); Remember database calls are asynchronous!
-- Save the returned listing as `foundListing` and pass it to the view. If the listing doesn't exist (nothing is returned from `Listing.findById()`), return our error page instead.
+- Back in the show controller function, check that you're able to console.log the ID of the listing (we defined the name of this variable back on server.js).
+- Find a listing with `Listing.findById()`(don't forget to pass it the ID of the listing); Remember database calls are asynchronous!
+- Save the returned listing as `foundListing` and pass it to the view. 
+- If the listing doesn't exist (nothing is returned from `Listing.findById()`), return our error page instead - the `!` operator will be helpful here. (Use this fake mongo id for testing: **6b27bcf6340507e3a20eb364**)
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <p><strong>controllers/listings.js – add</strong></p>
 <pre><code class="language-javascript">const show = async (req, res) =&gt; {
+    console.log(req.params.listingId)
     const foundListing = await Listing.findById(req.params.listingId)
     if (!foundListing) {
         return res.render('error.ejs', { message: 'Listing not found.' })
@@ -132,9 +135,11 @@ Create `views/listings/show.ejs`.
 
 ### Update the View
 
-Inside `views/listings/show.ejs`.
+Display the Listing details inside `views/listings/show.ejs`.
 
-- Display the address, image, city, size, and price of `foundListing`.
+- Change the `h1` to be the listing's streetAddress.
+- Display the, image, city, size, and price of `foundListing`.
+- City, size, and price should be `p` elements.
 - Give the image class `property-image` and the price class `price`.
 
 <details>
@@ -145,10 +150,10 @@ Inside `views/listings/show.ejs`.
 &lt;body&gt;
     &lt;%- include('../partials/nav') %&gt;
     &lt;main&gt;
-        &lt;h1&gt;&lt;%= foundListing.streetAddress %&gt;&lt;/h1&gt;
-        &lt;img class="property-image" src="&lt;%= foundListing.image %&gt;" alt="Property at &lt;%= foundListing.streetAddress %&gt;"&gt;
-        &lt;p&gt;&lt;%= foundListing.city %&gt; · &lt;%= foundListing.size %&gt; m²&lt;/p&gt;
-        &lt;p class="price"&gt;BHD &lt;%= foundListing.price %&gt;&lt;/p&gt;
+        &lt;h1&gt;&lt;%= listing.streetAddress %&gt;&lt;/h1&gt;
+        &lt;img class="property-image" src="&lt;%= listing.image %&gt;" alt="Property at &lt;%= listing.streetAddress %&gt;"&gt;
+        &lt;p&gt;&lt;%= listing.city %&gt; · &lt;%= listing.size %&gt; m²&lt;/p&gt;
+        &lt;p class="price"&gt;BHD &lt;%= listing.price %&gt;&lt;/p&gt;
     &lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -174,3 +179,5 @@ Give the property image a larger width than the card images without stretching i
 <br>
 
 **Check:** Open two different listings from Index. Confirm the correct data appears. If a valid-shaped listing ID no longer exists, you should see the error page. An invalid ObjectId format or unexpected database exception is still handled by Express’s default error response.
+
+![details](./assets/details.png)
