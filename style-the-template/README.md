@@ -10,8 +10,9 @@
 Create a folder for our static files and add a stylesheet:
 
 ```bash
-mkdir -p public/images
+mkdir public
 touch public/style.css
+mkdir public/images
 ```
 
 Download [property-placeholder.svg](./assets/property-placeholder.svg) and save it in `public/images/`. We'll use this image later when a property listing doesn't have a photo.
@@ -166,8 +167,10 @@ By styling elements such as `input`, `form` and `button`, our existing pages wil
 Create `views/partials/nav.ejs`.
 
 <!-- Screenshot: Navbar when signed out -->
+![nav-signed-out](./assets/nav-signed-out.png)
 
 <!-- Screenshot: Navbar when signed in -->
+![nav-signed-in](./assets/nav-signed-in.png)
 
 Our navbar should contain:
 
@@ -177,7 +180,26 @@ Our navbar should contain:
 
 We'll use the EJS conditional and Sign Out form from our existing Home page.
 
-<details>
+```html
+<nav>
+    <a class="brand" href="/">Open House</a>
+
+    <div class="nav-links">
+        <% if (user) { %>
+            <a href="/dashboard">Dashboard</a>
+
+            <form action="/auth/signout?_method=DELETE" method="POST">
+                <button type="submit">Sign Out</button>
+            </form>
+        <% } else { %>
+            <a href="/auth/signup">Sign Up</a>
+            <a href="/auth/signin">Sign In</a>
+        <% } %>
+    </div>
+</nav>
+```
+
+<!-- <details>
 <summary><strong>💡 View solution</strong></summary>
 
 <pre><code class="language-html">&lt;nav&gt;
@@ -197,7 +219,7 @@ We'll use the EJS conditional and Sign Out form from our existing Home page.
     &lt;/div&gt;
 &lt;/nav&gt;</code></pre>
 
-</details>
+</details> -->
 
 ## 4. Update our existing pages
 
@@ -237,11 +259,6 @@ You do not need to change the existing forms, inputs, or controller functions.
 
 ## 🎓 You Do: Personalize your application
 
-<!-- Screenshot: Styled Home page -->
-
-<!-- Screenshot: Styled Sign In page -->
-
-<!-- Screenshot: Styled Sign Up page -->
 
 Make the application your own by choosing a color palette and fonts.
 
@@ -258,6 +275,12 @@ Change the values of your CSS variables to create a different theme. Keep the va
 | Dusty Rose | `#805568` | `#523443` | `#f4acb7` | `#fff5f7` |
 
 Find more inspiration at [Coolors](https://coolors.co/palettes/trending).
+
+<!-- Screenshot: Styled Home page -->
+
+<!-- Screenshot: Styled Sign In page -->
+
+<!-- Screenshot: Styled Sign Up page -->
 
 ### Google Font combinations
 
